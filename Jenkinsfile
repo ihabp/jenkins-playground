@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage("Build + test") {
             steps {
-                sh "./mvnw -F pom.xml -B clean test"
+                sh "./mvnw -f pom.xml -B clean test"
             }
         }
         stage("package jar") {
