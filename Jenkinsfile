@@ -3,12 +3,12 @@ pipeline {
     stages {
         stage("Build + test") {
             steps {
-                sh "./mvnw -f pom.xml -B clean test"
+                cmd ".\\mvnw -f pom.xml -B clean test"
             }
         }
         stage("package jar") {
             steps {
-                sh "./mvnw -f pom.xml -B -DskipTests package"
+                cmd ".\\mvnw -f pom.xml -B -DskipTests package"
                 archiveArtifacts artifacts: "target/*.jar", fingerprint: true
             }
         }
